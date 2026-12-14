@@ -17,6 +17,7 @@ Live at: `https://<your-github-username>.github.io/fantoma-tools/`
 | --- | --- |
 | [Pixel Studio](tools/pixel-studio/) | Draw sprites on an 8/16/32 grid, export PNG at actual size (1×) or enlarged 4/8/16× |
 | [SFX Forge](tools/sfx-forge/) | Compose buzzer melodies and frequency sweeps, export a `SoundStep[]` C array for `cpp/fantoma/sound.h` |
+| [SFX Lab](tools/sfx-lab/) | Sound design for the buzzer: pick a retro sound type or open an existing export, reshape it (range, length, curve, vibrato, arpeggio, jitter, chop, repeats) inside each game's pitch range. Exports SFX Forge's format, plus its own settings in a comment so it reopens editable. Desktop only |
 | [Model Viewer](tools/model-viewer/) | The case parts shown assembled. Pick between printed versions, colour them, download any part — or several on one plate — ready to slice |
 | [Protoplaca](tools/protoplaca/) | Replace a breadboard with a printed plate. Draw the components and the wires between them; get bosses and wire tunnels to print, and a 3D tab that says whether it all fits. English and European Portuguese |
 | [Canvas](tools/canvas/) | Palettes, sprites and scenes for the arcade engine, shown as the panel will show them; exports what `fantoma/docs/image-format.md` specifies. Desktop only. Being built in phases |
