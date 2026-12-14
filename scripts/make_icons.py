@@ -158,6 +158,32 @@ def sfx_forge_icon():
     return g
 
 
+def sfx_lab_icon():
+    """SFX Lab: one sound reshaped -- a falling sweep drawn as buzzer steps
+    (amber), over the dim line of the sound it started from (green)."""
+    sprite = [
+        '................',
+        '................',
+        'aaa.............',
+        '..aaa...........',
+        '....aa......gggg',
+        '.....aa...ggg...',
+        '......a..gg.....',
+        '......aagg......',
+        '.......ag.......',
+        '......gga.......',
+        '....ggg.aa......',
+        '..ggg....aa.....',
+        'ggg.......aaa...',
+        '............aaaa',
+        '................',
+        '................',
+    ]
+    g = Grid('#0a0d0a')
+    g.art(sprite, {'a': '#ffb648', 'g': '#2c8a50'})
+    return g
+
+
 def model_viewer_icon():
     """Model Viewer: an isometric cube, drawn as three faces in one grey.
 
@@ -252,6 +278,7 @@ ICONS = {
     'tools/canvas/icons': canvas_icon,
     'tools/pixel-studio/icons': pixel_studio_icon,
     'tools/sfx-forge/icons': sfx_forge_icon,
+    'tools/sfx-lab/icons': sfx_lab_icon,
     'tools/model-viewer/icons': model_viewer_icon,
     'tools/protoplaca/icons': protoplaca_icon,
 }
