@@ -184,6 +184,31 @@ def sfx_lab_icon():
     return g
 
 
+def composer_icon():
+    """Composer: two beamed eighth notes -- music, in SFX Forge's melody green."""
+    sprite = [
+        '................',
+        '.....##########.',
+        '.....##########.',
+        '.....#........#.',
+        '.....#........#.',
+        '.....#........#.',
+        '.....#........#.',
+        '.....#........#.',
+        '.....#........#.',
+        '.....#........#.',
+        '..####.....####.',
+        '.#####....#####.',
+        '.#####....#####.',
+        '..###......###..',
+        '................',
+        '................',
+    ]
+    g = Grid('#0a0d0a')
+    g.art(sprite, {'#': '#5eff8f'})
+    return g
+
+
 def model_viewer_icon():
     """Model Viewer: an isometric cube, drawn as three faces in one grey.
 
@@ -279,6 +304,7 @@ ICONS = {
     'tools/pixel-studio/icons': pixel_studio_icon,
     'tools/sfx-forge/icons': sfx_forge_icon,
     'tools/sfx-lab/icons': sfx_lab_icon,
+    'tools/composer/icons': composer_icon,
     'tools/model-viewer/icons': model_viewer_icon,
     'tools/protoplaca/icons': protoplaca_icon,
 }
