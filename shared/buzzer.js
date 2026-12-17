@@ -15,15 +15,22 @@
  *
  *   Buzzer.play(steps, { duty: 50, piezo: true, loop: false,
  *                        onTick: function (ms) {}, onEnd: function () {} });
+ *     -> { t0 }: the audio-clock time the first step starts, for
+ *        anything that must line up with it (a metronome)
  *   Buzzer.stop();
+ *   Buzzer.elapsed()            // ms since play() started, -1 if stopped
  *   Buzzer.note(hz, ms, duty)   // a single preview note
+ *   var v = Buzzer.hold(hz, { duty, piezo });  v.set(hz);  v.release();
+ *                               // a note held for as long as a key is
+ *   Buzzer.click(when, accent)  // a metronome tick at audio time `when`;
+ *                               // not a buzzer sound, so not filtered
  */
 (function (global) {
   'use strict';
 
   var ctx = null;
   var waves = {};
-  var current = null;          // { osc, out, raf, token }
+  var current = null;          // { osc, out, raf, onEnd, t0 }
   var token = 0;
   var VOLUME = 0.22;
 
@@ -114,7 +121,7 @@
     ch.osc.start(t0);
     if (!opts.loop) ch.osc.stop(scheduledUntil + 0.02);
 
-    current = { osc: ch.osc, out: ch.out, raf: 0, onEnd: opts.onEnd };
+    current = { osc: ch.osc, out: ch.out, raf: 0, onEnd: opts.onEnd, t0: t0 };
     function tick() {
       if (my !== token) return;
       var now = c.currentTime;
@@ -137,6 +144,46 @@
       current.raf = requestAnimationFrame(tick);
     }
     current.raf = requestAnimationFrame(tick);
+    return { t0: t0 };
+  }
+
+  function elapsed() {
+    return current ? (audio().currentTime - current.t0) * 1000 : -1;
+  }
+
+  function hold(hz, opts) {
+    opts = opts || {};
+    var c = audio();
+    var ch = chain(opts.duty || 50, opts.piezo !== false);
+    var t = c.currentTime + 0.005;
+    ch.osc.frequency.setValueAtTime(hz, t);
+    ch.gate.gain.setValueAtTime(1, t);
+    ch.osc.start(t);
+    var done = false;
+    return {
+      set: function (f) { if (!done) ch.osc.frequency.setValueAtTime(f, c.currentTime); },
+      release: function () {
+        if (done) return;
+        done = true;
+        var e = c.currentTime;
+        ch.gate.gain.setValueAtTime(0, e);
+        ch.osc.stop(e + 0.02);
+        setTimeout(function () { try { ch.out.disconnect(); } catch (err) { /* gone */ } }, 100);
+      }
+    };
+  }
+
+  function click(when, accent) {
+    var c = audio();
+    var osc = c.createOscillator();
+    var g = c.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = accent ? 1760 : 1175;
+    g.gain.setValueAtTime(0, when);
+    g.gain.linearRampToValueAtTime(accent ? 0.22 : 0.14, when + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0005, when + 0.04);
+    osc.connect(g); g.connect(c.destination);
+    osc.start(when); osc.stop(when + 0.05);
   }
 
   function note(hz, ms, duty, piezo) {
@@ -155,6 +202,10 @@
     play: play,
     stop: stop,
     note: note,
+    hold: hold,
+    click: click,
+    elapsed: elapsed,
+    now: function () { return audio().currentTime; },
     isPlaying: function () { return !!current; }
   };
 }(window));

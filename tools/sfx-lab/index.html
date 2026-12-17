@@ -749,8 +749,9 @@ function openFiles(files) {
       try {
         var base = file.name.replace(/\.sfxforge\.h$|\.h$/i, '');
         var h = F.parseHeader(String(reader.result), base);
-        var params = h.source ? S.normalize(h.source) : S.fromSteps(h.steps, h.name);
-        var entry = { id: 'e' + Date.now() + '_' + done, name: h.name, kind: h.source ? 'lab' : 'imp',
+        var mine = h.source && h.sourceTag === 'sfxlab';   // a Composer song is just steps here
+        var params = mine ? S.normalize(h.source) : S.fromSteps(h.steps, h.name);
+        var entry = { id: 'e' + Date.now() + '_' + done, name: h.name, kind: mine ? 'lab' : 'imp',
                       params: params, savedAt: Date.now() };
         var at = library.findIndex(function (e) { return e.name === h.name; });
         if (at >= 0) { entry.id = library[at].id; library[at] = entry; replaced++; }

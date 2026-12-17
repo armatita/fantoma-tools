@@ -13,7 +13,9 @@
  *
  * That line carries the editable source (the parameters, not just the
  * steps), so a tool can open its own export and carry on editing. The
- * arcade never sees it. Any "*\/" inside the JSON is written "*\\/", which
+ * arcade never sees it. The tag names the tool that wrote it -- `sfxlab`
+ * or `composer` -- so each one only trusts its own settings, and treats
+ * the other's file as plain steps. Any "*\/" inside the JSON is written "*\\/", which
  * JSON reads back as the same text.
  *
  * Plain script (no modules), like the rest of shared/. Also loads in Node
@@ -27,7 +29,7 @@
 
   var ARRAY = /static const SoundStep\s+(\w+)\[\]\s*=\s*\{([\s\S]*?)\n\};/;
   var STEP = /\{\s*(\d+)\s*,\s*(\d+)\s*\}\s*,/g;
-  var SOURCE = /\/\* sfxlab:(\d+) (\{.*\}) \*\//;
+  var SOURCE = /\/\* (sfxlab|composer):(\d+) (\{.*\}) \*\//;
 
   function sanitizeName(n) {
     var s = String(n || '').trim().replace(/[^a-zA-Z0-9_]/g, '_').replace(/^(\d)/, '_$1');
@@ -62,6 +64,7 @@
   }
 
   /* opts: { comment: extra words for the first line, source: object,
+   *         sourceTag: 'sfxlab' (default) or 'composer',
    *         priority: the registry line's number (build_sounds.py sets the
    *         real one, so 1 is fine) } */
   function exportHeader(name, steps, opts) {
@@ -74,7 +77,7 @@
     var lines = [head];
     if (opts.source) {
       var json = JSON.stringify(opts.source).replace(/\*\//g, '*\\/');
-      lines.push('/* sfxlab:1 ' + json + ' */');
+      lines.push('/* ' + (opts.sourceTag || 'sfxlab') + ':1 ' + json + ' */');
     }
     lines.push('static const SoundStep ' + stepsVar + '[] = {');
     steps.forEach(function (s) { lines.push('    { ' + s.f + ', ' + s.ms + ' },'); });
@@ -87,7 +90,7 @@
   }
 
   /* Read an SFX Forge / SFX Lab export. Returns
-   *   { name, steps: [{f, ms}], source: object|null }
+   *   { name, steps: [{f, ms}], source: object|null, sourceTag: string|null }
    * or throws with a message a person can act on. `fallbackName` is used
    * when the array name does not follow sfx_NAME_steps. */
   function parseHeader(text, fallbackName) {
@@ -100,12 +103,12 @@
     if (!steps.length) throw new Error('the SoundStep array is empty');
     var nm = /^sfx_(\w+)_steps$/.exec(m[1]);
     var name = nm ? nm[1] : sanitizeName(fallbackName || m[1]);
-    var source = null;
+    var source = null, tag = null;
     var src = SOURCE.exec(String(text));
     if (src) {
-      try { source = JSON.parse(src[2]); } catch (e) { source = null; }
+      try { source = JSON.parse(src[3]); tag = src[1]; } catch (e) { source = null; }
     }
-    return { name: name, steps: steps, source: source };
+    return { name: name, steps: steps, source: source, sourceTag: tag };
   }
 
   var api = {
