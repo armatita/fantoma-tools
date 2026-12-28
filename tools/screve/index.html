@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <!-- The page may not talk to the network: nothing written here can leave by itself. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screve</title>
+  <meta name="description" content="A word processor for stories, with private notes and readers' reports.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1c1f1d">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="style.css?fresh=1">
+</head>
+<body>
+  <header id="top"></header>
+  <div id="banner" role="alert"></div>
+  <div id="shell">
+    <nav id="nav"></nav>
+    <main id="main"></main>
+  </div>
+  <div id="print"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="core.js?fresh=1"></script>
+  <script src="readers.js?fresh=1"></script>
+  <script src="review.js?fresh=1"></script>
+  <script src="i18n.js?fresh=1"></script>
+  <script src="app.js?fresh=1"></script>
+</body>
+</html>

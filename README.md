@@ -22,6 +22,7 @@ Live at: `https://<your-github-username>.github.io/fantoma-tools/`
 | [Model Viewer](tools/model-viewer/) | The case parts shown assembled. Pick between printed versions, colour them, download any part — or several on one plate — ready to slice |
 | [Protoplaca](tools/protoplaca/) | Replace a breadboard with a printed plate. Draw the components and the wires between them; get bosses and wire tunnels to print, and a 3D tab that says whether it all fits. English and European Portuguese |
 | [Canvas](tools/canvas/) | Palettes, sprites and scenes for the arcade engine, shown as the panel will show them; exports what `fantoma/docs/image-format.md` specifies. Desktop only. Being built in phases |
+| [Screve](tools/screve/) | A word processor for stories. The text in scenes, the notes only the author sees, and readers whose reports arrive as documents and as notes in the margin. It sends nothing anywhere: requests are copied by hand or answered by an agent through a folder. English and European Portuguese. Desktop only |
 
 ---
 
@@ -300,7 +301,30 @@ fantoma-tools/
       DESIGN.md               what it is for, and why each decision went the way it did
     canvas/
       index.html  manifest.webmanifest  sw.js  icons/
+    screve/
+      index.html  manifest.webmanifest  sw.js  icons/
+      core.js  readers.js  review.js  i18n.js  app.js  style.css
+      tests.html  tests.js    open in a browser to run
+      README.md               in Portuguese: what it does, the folder format
 ```
+
+---
+
+## Screve: what it does differently
+
+It shares the service worker and the conventions, not `shared/storage.js` or
+`shared/app.js`:
+
+- **Texts live in IndexedDB** (`fantoma:screve`), because 5 MB of localStorage
+  shared by every tool is too little for a story and its history. The few
+  preferences it keeps in localStorage use the usual `fantoma:screve:` prefix.
+- **The page forbids itself the network** (`connect-src 'none'` in its content
+  security policy), and inline styles with it, which is what the shared panel
+  uses. Its backup, install button and hub link are its own, in the File menu
+  and the header; the link follows the same `#from-hub` rule.
+- **Scripts are requested with `?fresh=1`**, because they depend on each other
+  and must never be mixed across versions.
+- **No real story goes in this repo.** The test texts are invented.
 
 ---
 

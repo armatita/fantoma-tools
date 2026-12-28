@@ -298,6 +298,31 @@ def canvas_icon():
     return g
 
 
+def screve_icon():
+    """Screve: a page with one passage marked, and the note beside it."""
+    sprite = [
+        '................',
+        '.ppppppppppp....',
+        '.ppppppppppp....',
+        '.ppllllllllp....',
+        '.ppppppppppp....',
+        '.pplllllllpp....',
+        '.ppppppppppp....',
+        '.paaaaaaaaaannn.',
+        '.paaaaaaaaaannn.',
+        '.ppppppppppp....',
+        '.ppllllllllp....',
+        '.ppppppppppp....',
+        '.pplllllpppp....',
+        '.ppppppppppp....',
+        '.ppppppppppp....',
+        '................',
+    ]
+    g = Grid('#1c3a3e')
+    g.art(sprite, {'p': '#f6f1e4', 'l': '#7f9a98', 'a': '#ffcf70', 'n': '#ffb648'})
+    return g
+
+
 ICONS = {
     'icons': hub_icon,
     'tools/canvas/icons': canvas_icon,
@@ -307,6 +332,7 @@ ICONS = {
     'tools/composer/icons': composer_icon,
     'tools/model-viewer/icons': model_viewer_icon,
     'tools/protoplaca/icons': protoplaca_icon,
+    'tools/screve/icons': screve_icon,
 }
 
 
